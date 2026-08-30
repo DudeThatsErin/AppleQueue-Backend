@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+
+.env
+.env.local
+.env*.local
+
+# Filesystem storage mode writes here. Never commit a queue.
+data/
+
+.vercel
+.DS_Store
+*.log

@@ -1,0 +1,22 @@
+{
+  "name": "apple-queue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your own Apple Queue backend: queues browser captures for an iOS Shortcut to file into Apple Notes, Reminders, and Calendar.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.0",
+    "next": "^16.3.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}
