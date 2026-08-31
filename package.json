@@ -8,10 +8,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync-extension": "node scripts/sync-extension.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
+    "jszip": "^3.10.1",
     "next": "^16.3.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

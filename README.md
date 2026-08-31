@@ -11,6 +11,11 @@ the hosting are yours. Nothing phones home.
 The easiest path is the [setup wizard](https://applequeue.erinskidds.com/setup/),
 which generates your API key and a paste-ready environment block.
 
+After deployment, open the backend URL and enter that key. The private,
+single-page dashboard shows the key and enabled queue tabs, lets you add Notes,
+Reminders, and Calendar events without AI, displays everything still pending,
+and creates a fresh configured extension ZIP whenever you need one.
+
 ## Deploy
 
 1. Use this template (or click Deploy on the wizard's step 4) to create your own
@@ -37,13 +42,14 @@ your own HTTPS and it behaves the same as the Vercel deployment.
 
 ## API
 
-Every route below except `GET /` takes the key as `x-api-key` (or
-`Authorization: Bearer ...`).
+Every route below except `GET /` takes the key as `x-api-key` (or as the `key`
+query parameter for Shortcut compatibility).
 
 | Method | Path | What it does |
 |---|---|---|
 | `GET` | `/api/health` | Liveness plus a token check. This is what the extension's **Test connection** button calls. |
 | `GET` | `/api/config` | The secret-free shape the extension reads to learn which modules are on. |
+| `GET` | `/api/extension` | Download a private extension ZIP configured with this backend, API key, enabled modules, and setup defaults. |
 | `POST` | `/api/apple-notes` | Queue a note. |
 | `GET` | `/api/apple-notes/pending` | Everything waiting, as `{ notes: [...] }`. |
 | `POST` | `/api/apple-notes/ack` | `{ "ids": [...] }`, meaning created, so remove them. |
@@ -52,7 +58,8 @@ Every route below except `GET /` takes the key as `x-api-key` (or
 | `GET` | `/api/apple-notes/files/[name]` | Fetch a stored attachment. |
 | `POST` `GET` `DELETE` | `/api/reminders`, `/pending`, `/ack` | Same shape, `{ reminders: [...] }`. |
 | `POST` `GET` `DELETE` | `/api/calendar`, `/pending`, `/ack` | Same shape, `{ events: [...] }`. |
-| `POST` | `/api/ai/parse` | Natural language to a typed item. Requires `AI_ENABLED`. |
+| `POST` | `/api/ai/test` | Test the browser-selected OpenAI, Anthropic, Gemini, or Ollama configuration. |
+| `POST` | `/api/ai/parse` | Natural language to a filled Note, Reminder, or Event draft. Requires `AI_ENABLED`. |
 | `POST` | `/api/places/autocomplete` | `{ "input": "..." }` to address suggestions. Requires `PLACES_ENABLED`. |
 
 `/pending` is **not destructive**. Items come back on every poll until you
@@ -68,6 +75,10 @@ attach a header. Treat the URL itself as the secret.
 
 If your key leaks, change `APPLE_QUEUE_API_KEY`, redeploy, and update the
 extension and your Shortcuts.
+
+AI provider keys are entered in the extension and stored in the browser's local
+extension storage rather than Sync. The authenticated backend receives a key
+only for the provider request it is proxying; it does not persist that key.
 
 Full reference: <https://applequeue.erinskidds.com/docs/>
 

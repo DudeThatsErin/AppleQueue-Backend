@@ -8,7 +8,7 @@ import { badRequest, disabled, json, ok, rateLimit, requireAuth, tooMany } from 
 export async function POST(request) {
   const auth = requireAuth(request);
   if (auth) return auth;
-  if (!config().modules.notes) return disabled("Notes");
+  if (!config().modules.notes && !config().modules.reminders) return disabled("Attachments");
 
   // Uploads cost storage, so cap a runaway client.
   if (!rateLimit("upload", 30, 60_000)) return tooMany("too many uploads; try again in a minute");

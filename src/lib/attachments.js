@@ -6,16 +6,6 @@ import { config } from './config.js';
 
 export const MAX_BYTES = 20 * 1024 * 1024;
 
-export const ALLOWED_MIME = new Set([
-  'image/jpeg',
-  'image/png',
-  'image/gif',
-  'image/webp',
-  'image/heic',
-  'image/heif',
-  'application/pdf',
-]);
-
 const EXT_FOR_MIME = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -39,7 +29,8 @@ export function storageName(displayName, mimeType) {
     .replace(/[^a-zA-Z0-9._-]/g, '_')
     .replace(/^[._-]+/, '')
     .slice(0, 70) || 'file';
-  const ext = EXT_FOR_MIME[mimeType] || 'bin';
+  const suppliedExt = String(displayName || '').match(/\.([a-zA-Z0-9]{1,12})$/)?.[1]?.toLowerCase();
+  const ext = EXT_FOR_MIME[mimeType] || suppliedExt || 'bin';
   return `${crypto.randomUUID()}-${base}.${ext}`;
 }
 
@@ -104,10 +95,7 @@ export function mimeForName(name) {
 // ---- public API ---------------------------------------------------------
 
 export async function store(file) {
-  const mimeType = String(file.type || '').toLowerCase();
-  if (!ALLOWED_MIME.has(mimeType)) {
-    return { error: `unsupported file type: ${mimeType || 'unknown'}` };
-  }
+  const mimeType = String(file.type || 'application/octet-stream').toLowerCase();
   if (typeof file.size === 'number' && file.size > MAX_BYTES) {
     return { error: `file is larger than ${MAX_BYTES / 1024 / 1024}MB` };
   }
@@ -119,9 +107,15 @@ export async function store(file) {
 
   const name = displayName(file.name);
   const stored = storageName(name, mimeType);
-  const url = blobConfigured()
+  const usesBlob = blobConfigured();
+  let url = usesBlob
     ? await putBlob(stored, bytes, mimeType)
     : await putFile(stored, bytes);
+
+  if (!usesBlob) {
+    const separator = url.includes('?') ? '&' : '?';
+    url += `${separator}name=${encodeURIComponent(name)}`;
+  }
 
   return { name, storedName: stored, url, mimeType };
 }

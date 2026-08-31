@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1015;
+  --panel: #171b22;
+  --panel-2: #1d222b;
+  --border: #2a303a;
+  --text: #e7e9ee;
+  --muted: #98a1b1;
+  --faint: #606b7b;
+  --accent: #ff6b5e;
+  --link: #7cb0ff;
+  --ok: #4ec98a;
+  --bad: #ff7b6f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #171b24, var(--bg) 45%); color: var(--text); }
+button, input, textarea, select { font: inherit; }
+a { color: var(--link); }
+button { border: 1px solid var(--border); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: wait; }
+.aq-primary { background: var(--accent); color: white; border-color: var(--accent); font-weight: 700; }
+.aq-login-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.aq-login-card { width: min(460px, 100%); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.aq-login-card h1 { margin: 12px 0 4px; }
+.aq-login-card p { color: var(--muted); }
+.aq-login-card form { display: grid; gap: 10px; margin: 24px 0 16px; }
+.aq-login-card label { color: var(--muted); font-size: 13px; font-weight: 650; }
+.aq-logo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent); font-weight: 800; font-size: 22px; }
+.aq-page { min-height: 100vh; }
+.aq-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: rgba(13,16,21,.88); backdrop-filter: blur(14px); padding: 12px max(18px, calc((100vw - 1080px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.aq-header h1 { margin: 0; font-size: 20px; color: #ffb14a; }
+.aq-header span { color: var(--muted); font-size: 12px; }
+.aq-header nav { display: flex; gap: 15px; font-size: 13px; }
+.aq-container { width: min(1080px, 100%); margin: 0 auto; padding: 24px 18px 60px; }
+.aq-key-card, .aq-form-card, .aq-queue-card { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.aq-key-card { padding: 18px; margin-bottom: 16px; }
+.aq-key-card h2, .aq-form-card h2, .aq-queue-card h2 { margin: 0; font-size: 17px; }
+.aq-key-card p { color: var(--muted); margin: 4px 0 12px; font-size: 13px; }
+.aq-key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.aq-key-row code { min-width: 0; padding: 10px 12px; background: #101319; border: 1px solid var(--border); border-radius: 8px; color: #ffb14a; overflow-wrap: anywhere; }
+.aq-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.aq-key-card .aq-private-note { margin: 10px 0 0; color: var(--faint); }
+.aq-error, .aq-success { border-radius: 9px; padding: 10px 12px; margin: 10px 0; font-size: 13px; }
+.aq-error { color: var(--bad); background: rgba(255,123,111,.09); border: 1px solid rgba(255,123,111,.3); }
+.aq-success { color: var(--ok); background: rgba(78,201,138,.08); border: 1px solid rgba(78,201,138,.25); }
+.aq-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 6px; margin-bottom: 16px; background: #101319; border: 1px solid var(--border); border-radius: 12px; }
+.aq-tabs button { border-color: transparent; background: transparent; font-weight: 650; }
+.aq-tabs button.active { background: var(--panel-2); border-color: var(--border); }
+.aq-tabs span { display: inline-block; min-width: 20px; margin-left: 5px; padding: 1px 6px; border-radius: 99px; background: #292f39; font-size: 11px; }
+.aq-panel { display: grid; gap: 16px; }
+.aq-form-card, .aq-queue-card { padding: 20px; }
+.aq-form-card { display: grid; gap: 14px; }
+.aq-grid { display: grid; gap: 12px; }
+.aq-grid.two { grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr); }
+.aq-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aq-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.aq-field { min-width: 0; display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.aq-field small { color: var(--faint); font-weight: 400; }
+input, textarea, select { width: 100%; min-width: 0; color: var(--text); background: #101319; border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+textarea { resize: vertical; line-height: 1.5; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+.aq-check { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+.aq-check input { width: auto; }
+.aq-form-card > .aq-primary { justify-self: start; }
+.aq-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.aq-empty { color: var(--muted); text-align: center; padding: 34px 16px; border: 1px dashed var(--border); border-radius: 9px; }
+.aq-queue-list { display: grid; gap: 10px; }
+.aq-queue-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: #12161c; }
+.aq-queue-item h3 { margin: 0 0 4px; font-size: 15px; }
+.aq-queue-item p { margin: 4px 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.aq-queue-item pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 9px 0 0; padding: 10px; border-radius: 7px; background: #0d1015; color: #cfd4dc; font: 12px/1.5 ui-monospace, monospace; }
+.aq-remove { align-self: start; color: var(--bad); padding: 5px 8px; }
+@media (max-width: 760px) {
+  .aq-header { align-items: flex-start; }
+  .aq-header nav { flex-direction: column; gap: 4px; text-align: right; }
+  .aq-key-row { grid-template-columns: 1fr; }
+  .aq-grid.two, .aq-grid.three, .aq-grid.four { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .aq-header { position: static; }
+  .aq-tabs { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .aq-actions button { flex: 1; }
+}

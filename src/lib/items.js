@@ -73,6 +73,9 @@ export function buildReminder(body) {
       url: text(body.url, 2048),
       dueDate: isoDate(body.dueDate),
       priority: PRIORITIES.has(priority) ? priority : 'none',
+      attachments: attachments(body.attachments).filter((attachment) =>
+        attachment.mimeType.toLowerCase().startsWith('image/')
+      ),
       createdAt: new Date().toISOString(),
     },
   };

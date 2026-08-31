@@ -12,11 +12,6 @@ function str(name, fallback = '') {
   return raw === undefined || raw === '' ? fallback : String(raw).trim();
 }
 
-function num(name, fallback) {
-  const n = Number(process.env[name]);
-  return Number.isFinite(n) && n > 0 ? n : fallback;
-}
-
 export function config() {
   return {
     apiKey: str('APPLE_QUEUE_API_KEY'),
@@ -36,10 +31,6 @@ export function config() {
 
     ai: {
       enabled: bool('AI_ENABLED', false),
-      baseUrl: str('AI_BASE_URL').replace(/\/+$/, ''),
-      model: str('AI_MODEL'),
-      apiKey: str('AI_API_KEY'),
-      timeoutMs: num('AI_TIMEOUT_MS', 60000),
     },
 
     places: {
@@ -77,7 +68,7 @@ export function publicConfig() {
       calendar: c.modules.calendar ? c.defaults.calendar : null,
     },
     features: {
-      ai: c.ai.enabled && !!c.ai.baseUrl && !!c.ai.model,
+      ai: c.ai.enabled,
       places: c.places.enabled && !!c.places.apiKey,
       attachments: c.modules.notes,
     },
